@@ -1,0 +1,17 @@
+{
+	"name": "pi-autoname",
+	"version": "0.1.0",
+	"description": "Automatic, subject-focused session names for Pi Coding Agent",
+	"type": "module",
+	"license": "MIT",
+	"author": "chengweiv5",
+	"keywords": ["pi-package", "pi-extension", "pi-coding-agent", "session", "naming"],
+	"files": ["index.ts", "README.md"],
+	"pi": {
+		"extensions": ["./index.ts"]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-ai": "*",
+		"@earendil-works/pi-coding-agent": "*"
+	}
+}

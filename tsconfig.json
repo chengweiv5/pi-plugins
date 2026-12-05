@@ -4,11 +4,12 @@
 		"module": "ESNext",
 		"moduleResolution": "bundler",
 		"strict": true,
+		"noUncheckedIndexedAccess": false,
 		"esModuleInterop": true,
 		"skipLibCheck": true,
 		"noEmit": true,
 		"resolveJsonModule": true,
 		"types": ["node"]
 	},
-	"include": ["index.ts", "tests/**/*.ts"]
+	"include": ["packages/*/*.ts", "packages/*/tests/**/*.ts"]
 }
