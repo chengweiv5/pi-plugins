@@ -16,6 +16,8 @@ interface Harness {
 	status(): string | undefined;
 	statuses: Array<string | undefined>;
 	handled: string[];
+	/** 模拟会话被替换：此后读 ctx.hasUI 会抛错（Pi 的真实行为）。 */
+	goStale(): void;
 }
 
 function harness(options: { settings?: Record<string, unknown>; branch?: unknown[]; theme?: boolean } = {}): Harness {
@@ -29,8 +31,12 @@ function harness(options: { settings?: Record<string, unknown>; branch?: unknown
 		},
 		getSettings: () => options.settings ?? {},
 	};
+	let stale = false;
 	const ctx = {
-		hasUI: true,
+		get hasUI(): boolean {
+			if (stale) throw new Error("This extension ctx is stale after session replacement or reload.");
+			return true;
+		},
 		userMessages: [],
 		ui: {
 			theme: options.theme === false ? undefined : { fg: (_color: string, text: string) => text },
@@ -49,6 +55,9 @@ function harness(options: { settings?: Record<string, unknown>; branch?: unknown
 		status: () => current[STATUS_KEY],
 		statuses,
 		handled: [...handlers.keys()],
+		goStale: () => {
+			stale = true;
+		},
 	};
 }
 
@@ -222,6 +231,17 @@ describe("extension", () => {
 		await h.fire("session_start");
 		await h.fire("turn_end", { message: { role: "assistant", timestamp: NOW } });
 		expect(h.status()).toBe("⏱ " + formatAbsolute(NOW, NOW));
+	});
+
+	it("survives a tick on a stale context", async () => {
+		vi.useFakeTimers({ now: NOW });
+		const h = harness();
+		await h.fire("session_start");
+		await h.fire("turn_end", { message: { role: "assistant", timestamp: NOW } });
+		h.goStale();
+		const painted = h.statuses.length;
+		await vi.advanceTimersByTimeAsync(15_000);
+		expect(h.statuses.length).toBe(painted);
 	});
 
 	it("writes nothing when disabled", async () => {

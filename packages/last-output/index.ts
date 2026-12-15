@@ -116,9 +116,11 @@ export default function (pi: ExtensionAPI) {
 	/** Repaint from stored state. A throwing stale context (session swapped under the timer) is ignored. */
 	function paint(): void {
 		const current = ctx;
-		if (!active || !current?.hasUI || lastAt === undefined) return;
+		if (!active || lastAt === undefined) return;
 		const text = formatLabel(lastAt, Date.now(), settings.format) + (running ? " · 输出中…" : "");
 		try {
+			// hasUI is a getter on the context: it throws for a stale context, so it must be inside the try.
+			if (!current?.hasUI) return;
 			const theme = current.ui.theme as { fg?: (color: string, text: string) => string } | undefined;
 			current.ui.setStatus(STATUS_KEY, theme?.fg ? theme.fg("dim", text) : text);
 		} catch {
