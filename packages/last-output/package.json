@@ -1,0 +1,16 @@
+{
+	"name": "pi-last-output",
+	"version": "0.1.0",
+	"description": "Show the time of the last assistant output in the footer, so you can tell your Pi windows apart",
+	"type": "module",
+	"license": "MIT",
+	"author": "chengweiv5",
+	"keywords": ["pi-package", "pi-extension", "pi-coding-agent", "status", "footer", "multi-window"],
+	"files": ["index.ts", "README.md"],
+	"pi": {
+		"extensions": ["./index.ts"]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": "*"
+	}
+}

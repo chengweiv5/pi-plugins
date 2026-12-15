@@ -5,6 +5,7 @@ My own [Pi Coding Agent](https://pi.dev) extensions.
 | Extension | What it does |
 | --- | --- |
 | [`packages/autoname`](./packages/autoname) | Names a new session from its subject after the first settled turn, so the session picker shows a title instead of the first message, truncated. |
+| [`packages/last-output`](./packages/last-output) | Keeps the time of the last assistant output in the footer (`⏱ 09:14:02 · 3 分钟前`), so several open windows stop looking identical. |
 
 ## Install
 
